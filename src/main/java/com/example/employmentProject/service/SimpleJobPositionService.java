@@ -1,12 +1,12 @@
 package com.example.employmentProject.service;
 
 import com.example.employmentProject.entity.Company;
-import com.example.employmentProject.entity.JobPosting;
-import com.example.employmentProject.mapper.JobPostingMapper;
-import com.example.employmentProject.model.JobPostingDTO;
+import com.example.employmentProject.entity.JobPosition;
+import com.example.employmentProject.mapper.JobPositionMapper;
+import com.example.employmentProject.model.JobPositionDTO;
 import com.example.employmentProject.repository.CompanyRepository;
-import com.example.employmentProject.repository.JobPostingRepository;
-import com.example.employmentProject.service.base.JobPostingService;
+import com.example.employmentProject.repository.JobPositionRepository;
+import com.example.employmentProject.service.base.JobPositionService;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -16,13 +16,13 @@ import java.util.UUID;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Service
-public class SimpleJobPostingService implements JobPostingService {
+public class SimpleJobPositionService implements JobPositionService {
 
-    private final JobPostingRepository jobPostingRepository;
+    private final JobPositionRepository jobPostingRepository;
     private final CompanyRepository companyRepository;
-    private final JobPostingMapper jobPostingMapper;
+    private final JobPositionMapper jobPostingMapper;
 
-    public SimpleJobPostingService(JobPostingRepository jobPostingRepository, CompanyRepository companyRepository, JobPostingMapper jobPostingMapper) {
+    public SimpleJobPositionService(JobPositionRepository jobPostingRepository, CompanyRepository companyRepository, JobPositionMapper jobPostingMapper) {
         this.jobPostingRepository = jobPostingRepository;
         this.companyRepository = companyRepository;
         this.jobPostingMapper = jobPostingMapper;
@@ -30,8 +30,8 @@ public class SimpleJobPostingService implements JobPostingService {
 
 
     @Override
-    public JobPostingDTO create(JobPostingDTO dto) {
-        JobPosting entity = new JobPosting();
+    public JobPositionDTO create(JobPositionDTO dto) {
+        JobPosition entity = new JobPosition();
         entity.setTitle(dto.getTitle());
         entity.setDescription(dto.getDescription());
         entity.setMinimumExperienceYears(dto.getMinimumExperienceYears());
@@ -44,12 +44,12 @@ public class SimpleJobPostingService implements JobPostingService {
             entity.setCompany(company);
         }
 
-        JobPosting saved = jobPostingRepository.save(entity);
+        JobPosition saved = jobPostingRepository.save(entity);
         return jobPostingMapper.toDTO(saved);
     }
     @Override
-    public JobPostingDTO update(UUID id, JobPostingDTO dto) {
-        JobPosting job = jobPostingRepository.findById(id)
+    public JobPositionDTO update(UUID id, JobPositionDTO dto) {
+        JobPosition job = jobPostingRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "İlan bulunamadı: " + id));
 
         job.setTitle(dto.getTitle());
@@ -64,7 +64,7 @@ public class SimpleJobPostingService implements JobPostingService {
             job.setCompany(company);
         }
 
-        JobPosting updated = jobPostingRepository.save(job);
+        JobPosition updated = jobPostingRepository.save(job);
         return jobPostingMapper.toDTO(updated);
     }
 
@@ -77,32 +77,32 @@ public class SimpleJobPostingService implements JobPostingService {
     }
 
     @Override
-    public JobPostingDTO getById(UUID id) {
+    public JobPositionDTO getById(UUID id) {
         return jobPostingRepository.findById(id)
                 .map(jobPostingMapper::toDTO)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "İlan bulunamadı: " + id));
     }
 
     @Override
-    public List<JobPostingDTO> getAll() {
-        List<JobPosting> jobPostingList = jobPostingRepository.findAll();
+    public List<JobPositionDTO> getAll() {
+        List<JobPosition> jobPostingList = jobPostingRepository.findAll();
         return jobPostingMapper.toDTOList(jobPostingList);
     }
 
     @Override
-    public List<JobPostingDTO> findByCity(String city) {
-        List<JobPosting> jobPostingList = jobPostingRepository.findByLocationContainingIgnoreCase(city);
+    public List<JobPositionDTO> findByCity(String city) {
+        List<JobPosition> jobPostingList = jobPostingRepository.findByLocationContainingIgnoreCase(city);
         return jobPostingMapper.toDTOList(jobPostingList);
     }
 
     @Override
-    public List<JobPostingDTO> findByExperienceRequiredGreaterThanEqual(int years) {
-        List<JobPosting> jobPostingList =jobPostingRepository.findByMinExperienceYearsLessThanEqual(years);
+    public List<JobPositionDTO> findByExperienceRequiredGreaterThanEqual(int years) {
+        List<JobPosition> jobPostingList =jobPostingRepository.findByMinExperienceYearsLessThanEqual(years);
         return jobPostingMapper.toDTOList(jobPostingList);
     }
 
     @Override
-    public List<JobPostingDTO> findByCompany(UUID companyId) {
+    public List<JobPositionDTO> findByCompany(UUID companyId) {
 
         Company company = companyRepository.findById(companyId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Şirket bulunamadı: " + companyId));

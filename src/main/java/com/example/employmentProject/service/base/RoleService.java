@@ -13,11 +13,11 @@ public interface RoleService {
 
     void delete(UUID id);
 
-    RoleDTO getById(UUID id);
+    RoleDTO getRoleById(UUID id);
 
     List<RoleDTO> getAll();
 
-    RoleDTO findByName(String name);
+    RoleDTO getByRoleName(String name);
 
     boolean existsByName(String name);
 

@@ -1,31 +1,24 @@
-package com.example.employmentProject.entity;
+package com.example.employmentProject.model;
 
-import com.example.employmentProject.base.BaseEntity;
-import jakarta.persistence.*;
+import com.example.employmentProject.base.BaseDTO;
 
-@Entity
-@Table(name = "JOB_POSTING")
-public class JobPosting extends BaseEntity {
+import java.util.UUID;
 
-    @Column(name = "TITLE",nullable = false)
+public class JobPositionDTO extends BaseDTO {
+
     private String title;
 
-    @Column(name = "DESCRIPTION",length = 4000)
     private String description;
 
-    @Column(name = "MINIMUM_EXPERIENCE_YEARS")
     private Integer minimumExperienceYears;
 
-    @Column(name = "LOCATION")
     private String location;
 
-    @Column(name = "SALARY_RANGE")
     private String salaryRange;
 
+    private UUID companyId;
 
-    @ManyToOne
-    @JoinColumn(name = "COMPANY_ID")
-    private Company company;
+    private String companyName; //opsiyonel : Listelemede kullanılabilir.
 
     public String getTitle() {
         return title;
@@ -67,11 +60,19 @@ public class JobPosting extends BaseEntity {
         this.salaryRange = salaryRange;
     }
 
-    public Company getCompany() {
-        return company;
+    public UUID getCompanyId() {
+        return companyId;
     }
 
-    public void setCompany(Company company) {
-        this.company = company;
+    public void setCompanyId(UUID companyId) {
+        this.companyId = companyId;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
     }
 }

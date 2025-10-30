@@ -23,7 +23,7 @@ public class Company extends BaseEntity {
     private String email;
 
     @OneToMany(mappedBy = "Company", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<JobPosting> jobPostings = new ArrayList<>();
+    private List<JobPosition> jobPostings = new ArrayList<>();
 
     @Column(name = "CITY")
     private String city;
@@ -60,11 +60,11 @@ public class Company extends BaseEntity {
         this.email = email;
     }
 
-    public List<JobPosting> getJobPostings() {
+    public List<JobPosition> getJobPostings() {
         return jobPostings;
     }
 
-    public void setJobPostings(List<JobPosting> jobPostings) {
+    public void setJobPostings(List<JobPosition> jobPostings) {
         this.jobPostings = jobPostings;
     }
 
