@@ -54,7 +54,7 @@ public class SimpleRoleService implements RoleService {
     }
 
     @Override
-    public RoleDTO getById(UUID id) {
+    public RoleDTO getRoleById(UUID id) {
         return roleRepository.findById(id)
                 .map(roleMapper::toDTO)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Rol bulunamadı: " + id));
@@ -67,7 +67,7 @@ public class SimpleRoleService implements RoleService {
     }
 
     @Override
-    public RoleDTO findByName(String name) {
+    public RoleDTO getByRoleName(String name) {
         return roleRepository.findByName(name)
                 .map(roleMapper::toDTO)
                 .orElse(null);
