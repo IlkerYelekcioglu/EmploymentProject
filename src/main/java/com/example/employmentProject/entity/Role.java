@@ -5,10 +5,11 @@ import com.example.employmentProject.enums.RoleName;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Roles")
+@Table(name = "ROLE")
 public class Role extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "ROLE_NAME",nullable = false)
     private RoleName name;
 
 
