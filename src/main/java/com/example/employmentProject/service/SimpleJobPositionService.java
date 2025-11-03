@@ -20,12 +20,12 @@ public class SimpleJobPositionService implements JobPositionService {
 
     private final JobPositionRepository jobPostingRepository;
     private final CompanyRepository companyRepository;
-    private final JobPositionMapper jobPostingMapper;
+    private final JobPositionMapper jobPositionMapper;
 
-    public SimpleJobPositionService(JobPositionRepository jobPostingRepository, CompanyRepository companyRepository, JobPositionMapper jobPostingMapper) {
+    public SimpleJobPositionService(JobPositionRepository jobPostingRepository, CompanyRepository companyRepository, JobPositionMapper jobPositionMapper) {
         this.jobPostingRepository = jobPostingRepository;
         this.companyRepository = companyRepository;
-        this.jobPostingMapper = jobPostingMapper;
+        this.jobPositionMapper = jobPositionMapper;
     }
 
 
@@ -45,7 +45,7 @@ public class SimpleJobPositionService implements JobPositionService {
         }
 
         JobPosition saved = jobPostingRepository.save(entity);
-        return jobPostingMapper.toDTO(saved);
+        return jobPositionMapper.toDTO(saved);
     }
     @Override
     public JobPositionDTO update(UUID id, JobPositionDTO dto) {
@@ -65,7 +65,7 @@ public class SimpleJobPositionService implements JobPositionService {
         }
 
         JobPosition updated = jobPostingRepository.save(job);
-        return jobPostingMapper.toDTO(updated);
+        return jobPositionMapper.toDTO(updated);
     }
 
     @Override
@@ -79,26 +79,26 @@ public class SimpleJobPositionService implements JobPositionService {
     @Override
     public JobPositionDTO getById(UUID id) {
         return jobPostingRepository.findById(id)
-                .map(jobPostingMapper::toDTO)
+                .map(jobPositionMapper::toDTO)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "İlan bulunamadı: " + id));
     }
 
     @Override
     public List<JobPositionDTO> getAll() {
         List<JobPosition> jobPostingList = jobPostingRepository.findAll();
-        return jobPostingMapper.toDTOList(jobPostingList);
+        return jobPositionMapper.toDTOList(jobPostingList);
     }
 
     @Override
     public List<JobPositionDTO> findByCity(String city) {
         List<JobPosition> jobPostingList = jobPostingRepository.findByLocationContainingIgnoreCase(city);
-        return jobPostingMapper.toDTOList(jobPostingList);
+        return jobPositionMapper.toDTOList(jobPostingList);
     }
 
     @Override
     public List<JobPositionDTO> findByExperienceRequiredGreaterThanEqual(int years) {
         List<JobPosition> jobPostingList =jobPostingRepository.findByMinExperienceYearsLessThanEqual(years);
-        return jobPostingMapper.toDTOList(jobPostingList);
+        return jobPositionMapper.toDTOList(jobPostingList);
     }
 
     @Override
@@ -106,7 +106,14 @@ public class SimpleJobPositionService implements JobPositionService {
 
         Company company = companyRepository.findById(companyId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Şirket bulunamadı: " + companyId));
-        return jobPostingMapper.toDTOList(jobPostingRepository.findByCompany(company));
+        return jobPositionMapper.toDTOList(jobPostingRepository.findByCompany(company));
+    }
+
+    @Override
+     public List<JobPositionDTO> findByTitleContaining(String keyword) {
+
+        List<JobPosition> jobPositions = jobPostingRepository.findByTitleContainingIgnoreCase(keyword);
+        return jobPositionMapper.toDTOList(jobPositions);
     }
 
 }

@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "Company")
+@Table(name = "COMPANY")
 public class Company extends BaseEntity {
 
     @Column(name = "COMPANY_NAME")
@@ -22,7 +22,7 @@ public class Company extends BaseEntity {
     @Column(name = "EMAIL")
     private String email;
 
-    @OneToMany(mappedBy = "Company", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<JobPosition> jobPostings = new ArrayList<>();
 
     @Column(name = "CITY")
