@@ -2,6 +2,7 @@ package com.example.employmentProject.repository;
 
 import com.example.employmentProject.base.BaseRepository;
 import com.example.employmentProject.entity.Candidate;
+import com.example.employmentProject.enums.MilitaryStatus;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -15,11 +16,12 @@ public interface CandidateRepository extends BaseRepository<Candidate, UUID> {
 
     Candidate findByEmail(String email);
 
-    List<Candidate> findByCompanyId(UUID companyId);
+    @Query("SELECT c FROM Candidate c WHERE c.appliedPosition.company.id = :companyId")
+    List<Candidate> findByCompanyId(@Param("companyId") UUID companyId);
 
     List<Candidate> findByExperienceYearsGreaterThanEqual(Integer years);
 
-    List<Candidate> findByMilitaryStatus(boolean  done);
+    List<Candidate> findByMilitaryStatus(MilitaryStatus militaryStatus);
 
     @Query(value = """
     SELECT * 

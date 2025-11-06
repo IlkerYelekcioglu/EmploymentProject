@@ -1,6 +1,7 @@
 package com.example.employmentProject.service;
 
 import com.example.employmentProject.entity.Role;
+import com.example.employmentProject.enums.RoleName;
 import com.example.employmentProject.mapper.RoleMapper;
 import com.example.employmentProject.model.RoleDTO;
 import com.example.employmentProject.repository.RoleRepository;
@@ -67,21 +68,20 @@ public class SimpleRoleService implements RoleService {
     }
 
     @Override
-    public RoleDTO getByRoleName(String name) {
-        return roleRepository.findByName(name)
-                .map(roleMapper::toDTO)
-                .orElse(null);
+    public List<RoleDTO> findByRoleName(RoleName name) {
+        List<Role> roles = roleRepository.findByName(name);
+        return roleMapper.toDTOList(roles);
     }
 
     @Override
-    public boolean existsByName(String name) {
-        return roleRepository.existsByName(name);
+    public List<RoleDTO> findByRoleNames(List<RoleName> names) {
+        List<Role> roles = roleRepository.findByNameIn(names);
+        return roleMapper.toDTOList(roles);
     }
 
     @Override
-    public List<RoleDTO> findByNameContaining(String keyword) {
-        List<Role> roleList = roleRepository.findByNameContainingIgnoreCase(keyword);
-        return roleMapper.toDTOList(roleList);
+    public List<RoleDTO> findByNameContaining(String name) {
+        List<Role> roles = roleRepository.findByNameStringContainingIgnoreCase(name);
+        return roleMapper.toDTOList(roles);
     }
-
 }

@@ -46,6 +46,33 @@ public class Candidate extends BaseEntity {
     )
     private Set<Role> roles = new HashSet<>();
 
+    @ManyToOne
+    @JoinColumn(name = "COMPANY_ID")
+    private Company company;
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "APPLIED_POSITION_ID")
+    private JobPosition appliedPosition;
+
+
+    public Candidate(String firstName, String lastName, String email, String phone, String passwordHash, Integer experienceYears, MilitaryStatus militaryStatus, String resumePath, Set<Role> roles, Company company,JobPosition appliedPosition) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.passwordHash = passwordHash;
+        this.experienceYears = experienceYears;
+        this.militaryStatus = militaryStatus;
+        this.resumePath = resumePath;
+        this.roles = roles;
+        this.company = company;
+        this.appliedPosition = appliedPosition;
+    }
+
+    public Candidate() {
+    }
+
     public String getFirstName() {
         return firstName;
     }
@@ -116,5 +143,21 @@ public class Candidate extends BaseEntity {
 
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
+    }
+
+    public Company getCompany() {
+        return company;
+    }
+
+    public void setCompany(Company company) {
+        this.company = company;
+    }
+
+    public JobPosition getAppliedPosition() {
+        return appliedPosition;
+    }
+
+    public void setAppliedPosition(JobPosition appliedPosition) {
+        this.appliedPosition = appliedPosition;
     }
 }

@@ -1,22 +1,29 @@
 package com.example.employmentProject.mapper;
 
 import com.example.employmentProject.entity.Candidate;
-import com.example.employmentProject.entity.Role;
 import com.example.employmentProject.model.CandidateDTO;
 import org.mapstruct.Mapper;
-import org.mapstruct.ReportingPolicy;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring",unmappedTargetPolicy = ReportingPolicy.IGNORE)
+@Mapper(componentModel = "spring")
 public interface CandidateMapper {
 
-    Candidate toEntity (CandidateDTO candidateDTO);
+    CandidateMapper INSTANCE = Mappers.getMapper(CandidateMapper.class);
 
-    CandidateDTO toDTO (Candidate candidate);
+    @Mapping(target = "appliedPositionId", source = "appliedPosition.id")
+    @Mapping(target = "companyId", source = "company.id")
+    CandidateDTO toDTO(Candidate candidate);
 
-    List<CandidateDTO> toDTOList (List<Candidate> candidateList);
+    @Mapping(target = "appliedPosition", ignore = true)
+    @Mapping(target = "company", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    Candidate toEntity(CandidateDTO dto);
 
-    List<Candidate>  toEntityList (List<CandidateDTO> candidateDTOList);
+    List<CandidateDTO> toDTOList(List<Candidate> candidates);
+    List<Candidate> toEntityList(List<CandidateDTO> dtos);
 
 }

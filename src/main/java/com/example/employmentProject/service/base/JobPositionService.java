@@ -18,7 +18,7 @@ public interface JobPositionService {
 
     List<JobPositionDTO> findByCity(String city);
 
-    List<JobPositionDTO> findByExperienceRequiredGreaterThanEqual(int years);
+    List<JobPositionDTO> findByMinimumExperienceYearsLessThanEqual(int years);
 
     List<JobPositionDTO> findByCompany(UUID companyId);
 

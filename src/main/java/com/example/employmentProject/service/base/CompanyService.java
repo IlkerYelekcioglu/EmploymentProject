@@ -20,9 +20,9 @@ public interface CompanyService {
 
     CompanyDTO findByEmail(String email);
 
-    boolean existsByName(String name);
+    boolean existsByCompanyName(String name);
 
-    List<CompanyDTO> findByNameContaining(String keyword);
+    List<CompanyDTO> findByCompanyNameContaining(String keyword);
 
     List<CompanyDTO> findByCity(String city);
 }

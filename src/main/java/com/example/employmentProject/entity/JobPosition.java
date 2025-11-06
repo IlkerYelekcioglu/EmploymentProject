@@ -3,8 +3,11 @@ package com.example.employmentProject.entity;
 import com.example.employmentProject.base.BaseEntity;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
-@Table(name = "JOB_POSITON")
+@Table(name = "JOB_POSITION")
 public class JobPosition extends BaseEntity {
 
     @Column(name = "TITLE",nullable = false)
@@ -26,6 +29,22 @@ public class JobPosition extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "COMPANY_ID")
     private Company company;
+
+    @OneToMany(mappedBy = "appliedPosition", cascade = CascadeType.ALL)
+    private List<Candidate> applicants = new ArrayList<>();
+
+    public JobPosition() {
+    }
+
+    public JobPosition(String title, String description, Integer minimumExperienceYears, String location, String salaryRange, Company company, List<Candidate> applicants) {
+        this.title = title;
+        this.description = description;
+        this.minimumExperienceYears = minimumExperienceYears;
+        this.location = location;
+        this.salaryRange = salaryRange;
+        this.company = company;
+        this.applicants = applicants;
+    }
 
     public String getTitle() {
         return title;
@@ -73,5 +92,13 @@ public class JobPosition extends BaseEntity {
 
     public void setCompany(Company company) {
         this.company = company;
+    }
+
+    public List<Candidate> getApplicants() {
+        return applicants;
+    }
+
+    public void setApplicants(List<Candidate> applicants) {
+        this.applicants = applicants;
     }
 }

@@ -96,8 +96,8 @@ public class SimpleJobPositionService implements JobPositionService {
     }
 
     @Override
-    public List<JobPositionDTO> findByExperienceRequiredGreaterThanEqual(int years) {
-        List<JobPosition> jobPostingList =jobPostingRepository.findByMinExperienceYearsLessThanEqual(years);
+    public List<JobPositionDTO> findByMinimumExperienceYearsLessThanEqual(int years) {
+        List<JobPosition> jobPostingList =jobPostingRepository.findByMinimumExperienceYearsLessThanEqual(years);
         return jobPositionMapper.toDTOList(jobPostingList);
     }
 

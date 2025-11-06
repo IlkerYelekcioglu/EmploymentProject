@@ -2,19 +2,22 @@ package com.example.employmentProject.repository;
 
 import com.example.employmentProject.base.BaseRepository;
 import com.example.employmentProject.entity.Role;
+import com.example.employmentProject.enums.RoleName;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 public interface RoleRepository extends BaseRepository<Role, UUID> {
 
-    Optional<Role> findByName(String name);
+    List<Role> findByName(RoleName name);
 
-    boolean existsByName(String name);
+    List<Role> findByNameIn(List<RoleName> names);
 
-    List<Role> findByNameContainingIgnoreCase(String keyword);
+    @Query("SELECT r FROM Role r WHERE LOWER(CAST(r.name AS string)) LIKE LOWER(CONCAT('%', :name, '%'))")
+    List<Role> findByNameStringContainingIgnoreCase(@Param("name") String name);
 
 }

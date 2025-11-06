@@ -1,6 +1,7 @@
 package com.example.employmentProject.service;
 
 import com.example.employmentProject.entity.Candidate;
+import com.example.employmentProject.enums.MilitaryStatus;
 import com.example.employmentProject.mapper.CandidateMapper;
 import com.example.employmentProject.model.CandidateDTO;
 import com.example.employmentProject.repository.CandidateRepository;
@@ -78,8 +79,8 @@ public class SimpleCandidateService implements CandidateService {
     }
 
     @Override
-    public List<CandidateDTO> findByMilitaryService(boolean done) {
-        List<Candidate> candidateList = candidateRepository.findByMilitaryStatus(done);
+    public List<CandidateDTO> findByMilitaryService(MilitaryStatus militaryStatus) {
+        List<Candidate> candidateList = candidateRepository.findByMilitaryStatus(militaryStatus);
         return candidateMapper.toDTOList(candidateList);
     }
 

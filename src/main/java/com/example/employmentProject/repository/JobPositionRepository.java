@@ -14,7 +14,7 @@ public interface JobPositionRepository extends BaseRepository<JobPosition, UUID>
 
     List<JobPosition> findByCompany(Company company);
 
-    List<JobPosition> findByMinExperienceYearsLessThanEqual(Integer years);
+    List<JobPosition> findByMinimumExperienceYearsLessThanEqual(Integer years);
 
     List<JobPosition> findByLocationContainingIgnoreCase(String location);
 

@@ -1,5 +1,6 @@
 package com.example.employmentProject.service.base;
 
+import com.example.employmentProject.enums.MilitaryStatus;
 import com.example.employmentProject.model.CandidateDTO;
 
 import java.util.List;
@@ -18,5 +19,5 @@ public interface CandidateService {
 
     List<CandidateDTO> findByExperienceGreaterThanEqual(int years);
 
-    List<CandidateDTO> findByMilitaryService(boolean done);
+    List<CandidateDTO> findByMilitaryService(MilitaryStatus militaryStatus);
 }

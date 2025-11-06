@@ -48,13 +48,13 @@ public class SimpleCompanyController {
     }
 
     @GetMapping("/exists")
-    public boolean existsByName(@RequestParam String name) {
-        return companyService.existsByName(name);
+    public boolean existsByCompanyName(@RequestParam String name) {
+        return companyService.existsByCompanyName(name);
     }
 
     @GetMapping("/search")
-    public List<CompanyDTO> findByNameContaining(@RequestParam String keyword) {
-        return companyService.findByNameContaining(keyword);
+    public List<CompanyDTO> findByCompanyNameContaining(@RequestParam String keyword) {
+        return companyService.findByCompanyNameContaining(keyword);
     }
 
     @GetMapping("/city")

@@ -58,8 +58,8 @@ public class SimpleJobPositionController {
     }
 
     @GetMapping("/experience")
-    public List<JobPositionDTO> findByExperienceRequiredGreaterThanEqual(@RequestParam int years) {
-        return jobPositionService.findByExperienceRequiredGreaterThanEqual(years);
+    public List<JobPositionDTO> findByMinimumExperienceYearsLessThanEqual(@RequestParam int years) {
+        return jobPositionService.findByMinimumExperienceYearsLessThanEqual(years);
     }
 
 }

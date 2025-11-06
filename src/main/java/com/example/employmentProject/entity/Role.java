@@ -12,6 +12,12 @@ public class Role extends BaseEntity {
     @Column(name = "ROLE_NAME",nullable = false)
     private RoleName name;
 
+    public Role() {
+    }
+
+    public Role(RoleName name) {
+        this.name = name;
+    }
 
     public RoleName getName() {
         return name;
