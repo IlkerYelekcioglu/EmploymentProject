@@ -13,9 +13,9 @@ public interface CompanyRepository extends BaseRepository<Company, UUID> {
 
     Company findByEmail(String email);
 
-    boolean existsByName(String name);
+    boolean existsByCompanyName(String name);
 
-    List<Company> findByNameContainingIgnoreCase(String keyword);
+    List<Company> findByCompanyNameContainingIgnoreCase(String keyword);
 
     @Query(value = "SELECT * FROM company c WHERE c.address LIKE CONCAT('%', :city, '%')", nativeQuery = true)
     List<Company> findByCity(String city);

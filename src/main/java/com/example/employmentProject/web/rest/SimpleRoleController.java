@@ -1,5 +1,6 @@
 package com.example.employmentProject.web.rest;
 
+import com.example.employmentProject.enums.RoleName;
 import com.example.employmentProject.model.RoleDTO;
 import com.example.employmentProject.service.base.RoleService;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +29,7 @@ public class SimpleRoleController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteRole(@PathVariable  UUID id) {
+    public void deleteRole(@PathVariable UUID id) {
         roleService.delete(id);
     }
 
@@ -42,18 +43,23 @@ public class SimpleRoleController {
         return roleService.getAll();
     }
 
-    @GetMapping("/name/{name}")
-    public RoleDTO getRoleByName(@PathVariable String name) {
-        return roleService.getByRoleName(name);
+
+    @GetMapping("/name/{roleName}")
+    public List<RoleDTO> getRolesByName(@PathVariable RoleName roleName) {
+        return roleService.findByRoleName(roleName);
     }
 
-    @GetMapping("/exists")
-    public boolean existsByName(@RequestParam String name) {
-        return roleService.existsByName(name);
+    @GetMapping("/names")
+    public List<RoleDTO> getRolesByNames(@RequestParam List<RoleName> roleNames) {
+        return roleService.findByRoleNames(roleNames);
     }
-
     @GetMapping("/search")
     public List<RoleDTO> findByNameContaining(@RequestParam String keyword) {
         return roleService.findByNameContaining(keyword);
+    }
+
+    @GetMapping("/all")
+    public List<RoleDTO> getAllRoles() {
+        return roleService.getAll();
     }
 }

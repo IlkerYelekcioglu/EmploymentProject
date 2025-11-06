@@ -73,13 +73,13 @@ public class SimpleCompanyService implements CompanyService {
     }
 
     @Override
-    public boolean existsByName(String name) {
-        return companyRepository.existsByName(name);
+    public boolean existsByCompanyName(String name) {
+        return companyRepository.existsByCompanyName(name);
     }
 
     @Override
-    public List<CompanyDTO> findByNameContaining(String keyword){
-        List<Company> company = companyRepository.findByNameContainingIgnoreCase(keyword);
+    public List<CompanyDTO> findByCompanyNameContaining(String keyword){
+        List<Company> company = companyRepository.findByCompanyNameContainingIgnoreCase(keyword);
         return companyMapper.toDTOList(company);
     }
 

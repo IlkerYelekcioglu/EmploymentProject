@@ -1,5 +1,6 @@
 package com.example.employmentProject.service.base;
 
+import com.example.employmentProject.enums.RoleName;
 import com.example.employmentProject.model.RoleDTO;
 
 import java.util.List;
@@ -17,9 +18,9 @@ public interface RoleService {
 
     List<RoleDTO> getAll();
 
-    RoleDTO getByRoleName(String name);
+    List<RoleDTO> findByRoleName(RoleName name);
 
-    boolean existsByName(String name);
+    List<RoleDTO> findByRoleNames(List<RoleName> names);
 
     List<RoleDTO> findByNameContaining(String keyword);
 }

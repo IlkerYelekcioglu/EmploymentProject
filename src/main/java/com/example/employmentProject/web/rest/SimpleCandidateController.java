@@ -1,5 +1,6 @@
 package com.example.employmentProject.web.rest;
 
+import com.example.employmentProject.enums.MilitaryStatus;
 import com.example.employmentProject.model.CandidateDTO;
 import com.example.employmentProject.service.base.CandidateService;
 import org.springframework.web.bind.annotation.*;
@@ -48,8 +49,8 @@ public class SimpleCandidateController {
     }
 
     @GetMapping("/military")
-    public List<CandidateDTO> findByMilitaryService(@RequestParam boolean done) {
-        return candidateService.findByMilitaryService(done);
+    public List<CandidateDTO> findByMilitaryService(@RequestParam MilitaryStatus militaryStatus) {
+        return candidateService.findByMilitaryService(militaryStatus);
     }
 
 

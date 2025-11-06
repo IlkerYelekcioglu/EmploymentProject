@@ -90,6 +90,9 @@
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
                             <version>1.18.32</version>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>1.5.5.Final</version>
                         </path>
 					</annotationProcessorPaths>
 				</configuration>

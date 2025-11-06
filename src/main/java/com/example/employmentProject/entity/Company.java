@@ -28,6 +28,18 @@ public class Company extends BaseEntity {
     @Column(name = "CITY")
     private String city;
 
+
+    public Company() {
+    }
+
+    public Company(String companyName, String address, String phone, String email,String city) {
+        this.companyName = companyName;
+        this.address = address;
+        this.phone = phone;
+        this.email = email;
+        this.city = city;
+    }
+
     public String getCompanyName() {
         return companyName;
     }
